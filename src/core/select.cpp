@@ -293,7 +293,7 @@ void Machine::draw_countdown(Gl2D& gl, int seconds) {
     const float v0 = static_cast<float>(d / 5) * 0.15625f + 0.6328125f;
     const float u1 = u0 + 0.1875f, v1 = v0 + 0.15625f;
     const auto fx = static_cast<float>(x);
-    gl.quad(digits_.id, {fx, 0x1ad + 40, u0, v0}, {fx, 0x1ad, u0, v1}, {fx + 48, 0x1ad, u1, v1},
+    gl.tile(digits_.id, digits_.width, digits_.height, {fx, 0x1ad + 40, u0, v0}, {fx, 0x1ad, u0, v1}, {fx + 48, 0x1ad, u1, v1},
             {fx + 48, 0x1ad + 40, u1, v0});
     value /= 10;
     x -= 0x28;
@@ -343,14 +343,14 @@ void Machine::draw_bar(Gl2D& gl, int id, bool centred) {
   for (int s = 0; s < kBarSheets; ++s) {
     for (int k = 0; k < 8; ++k) {
       if (kBarSongs[s][k] != id) continue;
-      const TextureId texture = bars_[s].valid() ? bars_[s].id : white_.id;
+      const Texture& bar = bars_[s].valid() ? bars_[s] : white_;
       const float u0 = 0.11320755f, u1 = 0.875f;
       const float v0 = static_cast<float>(k) * 0.125f, v1 = static_cast<float>(k + 1) * 0.125f;
       const float x0 = centred ? -97.0f : 30.0f, x1 = centred ? 97.0f : 224.0f;
       const float y0 = centred ? -16.0f : 0.0f, y1 = centred ? 16.0f : 32.0f;
       gl.push();
       gl.rotate(45);
-      gl.quad(texture, {x0, y0, u0, v1}, {x1, y0, u1, v1}, {x1, y1, u1, v0}, {x0, y1, u0, v0});
+      gl.tile(bar.id, bar.width, bar.height, {x0, y0, u0, v1}, {x1, y0, u1, v1}, {x1, y1, u1, v0}, {x0, y1, u0, v0});
       gl.pop();
       return;
     }
@@ -413,11 +413,11 @@ void Machine::draw_jacket(Gl2D& gl, int song, float scale) {
   for (int s = 0; s < kJacketEntries; ++s) {
     for (int k = 0; k < 4; ++k) {
       if (kJacketSongs[s][k] != song) continue;
-      const TextureId texture = jackets_[s].valid() ? jackets_[s].id : white_.id;
+      const Texture& jacket = jackets_[s].valid() ? jackets_[s] : white_;
       const float u0 = static_cast<float>(k % 2) * 0.5f, u1 = u0 + 0.5f;
       const float v0 = static_cast<float>(k / 2) * 0.375f, v1 = v0 + 0.375f;
       const float w = 100.0f * scale, h = 71.0f * scale;
-      gl.quad(texture, {-w, -h, u0, v1}, {w, -h, u1, v1}, {w, h, u1, v0}, {-w, h, u0, v0});
+      gl.tile(jacket.id, jacket.width, jacket.height, {-w, -h, u0, v1}, {w, -h, u1, v1}, {w, h, u1, v0}, {-w, h, u0, v0});
       return;
     }
   }
