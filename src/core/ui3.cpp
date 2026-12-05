@@ -52,7 +52,8 @@ void draw_piece(Gl2D& gl, const Sp2Piece& p) {
   if (!p.texture.valid()) return;
   const auto x0 = static_cast<float>(p.x0), x1 = static_cast<float>(p.x1);
   const auto y0 = static_cast<float>(p.y0), y1 = static_cast<float>(p.y1);
-  gl.quad(p.texture.id, {x0, y1, p.u0, p.v0}, {x1, y1, p.u1, p.v0}, {x1, y0, p.u1, p.v1}, {x0, y0, p.u0, p.v1});
+  gl.tile(p.texture.id, p.texture.width, p.texture.height, {x0, y1, p.u0, p.v0}, {x1, y1, p.u1, p.v0},
+          {x1, y0, p.u1, p.v1}, {x0, y0, p.u0, p.v1});
 }
 
 bool Ui::load(Host& host) {
@@ -74,6 +75,7 @@ bool Ui::load(Host& host) {
         for (std::size_t k = 0; k < c; ++k) big.data[to + k] = small->data[from + k];
       }
     }
+    bleed_transparent(big);  // See host.h.
     if (!big.data.empty()) font = host.upload(0, big);
   }
   if (!font.valid()) font = host.texture("png/00/font");
